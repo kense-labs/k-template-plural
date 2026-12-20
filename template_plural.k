@@ -1,7 +1,7 @@
 namespace template_plural;
 
 import std;
-import .internal.core;
+import .internal.template_plural_core;
 
 struct PluralChoice {
     category: u8[..7] = "",
@@ -40,7 +40,7 @@ fn select_plural(locale: const u8[:], n: i64, out: PluralChoice&) -> i64 {
         return 0;
     }
     if locale == "ru" {
-        let c = core::ru_category(n);
+        let c = template_plural_core::ru_category(n);
         if c == 1 { out = PluralChoice { category: "one", code: 1 }; }
         else if c == 2 { out = PluralChoice { category: "few", code: 2 }; }
         else { out = PluralChoice { category: "many", code: 3 }; }
