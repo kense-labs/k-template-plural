@@ -11,5 +11,12 @@ fn main() {
 
     let rc_n = template_plural::select_plural("en", -1, ch);
     assert(rc_n == 1 && template_plural::plural_diagnostic(rc_n) == "negative_count");
+
+    // fr other, zh other, ru one, unsupported locale & diagnostic
+    assert(template_plural::select_plural("fr", 2, ch) == 0 && ch.category[..] == "other");
+    assert(template_plural::select_plural("zh", 5, ch) == 0 && ch.category[..] == "other");
+    assert(template_plural::select_plural("ru", 21, ch) == 0 && ch.category[..] == "one");
+    let rc_u = template_plural::select_plural("de", 1, ch);
+    assert(rc_u == 2 && template_plural::plural_diagnostic(rc_u) == "unsupported_locale");
     print("E2E OK");
 }
