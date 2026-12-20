@@ -1,0 +1,8 @@
+{
+  "scope": "CLDR 复数规则分类选择器，支持 en/fr/zh/ru 语言复数规则 (zero/one/few/many/other)，拒绝负数计数与不支持语言码。",
+  "domain": "覆盖 en/fr/zh/ru 及未知语言、负数与 0..25 边界整数共 32 组样本。",
+  "mutant": [
+    "if n == 1 {",
+    "if n == 2 {"
+  ]
+}
