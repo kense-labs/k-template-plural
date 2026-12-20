@@ -1,6 +1,6 @@
 # k-template-plural
 
-K0372 · 复数规则 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0372 · 复数规则 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 CLDR 复数规则分类选择器，支持 en/fr/zh/ru 语言复数规则 (zero/one/few/many/other)，拒绝负数计数与不支持语言码。
 
@@ -11,7 +11,7 @@ CLDR 复数规则分类选择器，支持 en/fr/zh/ru 语言复数规则 (zero/o
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import template_plural;`：
 
 ```sh
-k add kense-labs/k-template-plural --version "^0.1.0"
+k add kense-labs/k-template-plural --version "^0.1.1"
 k lock
 k audit
 ```
