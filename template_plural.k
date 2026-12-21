@@ -8,13 +8,13 @@ struct PluralChoice {
     code:     i64     = 0,
 }
 
-fn plural_diagnostic(rc: i64) -> const u8[:] {
+inline fn plural_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "negative_count"; }
     return "unsupported_locale";
 }
 
-fn select_plural(locale: const u8[:], n: i64, out: PluralChoice&) -> i64 {
+inline fn select_plural(locale: const u8[:], n: i64, out: PluralChoice&) -> i64 {
     out = PluralChoice { .. };
     if n < 0 {
         return 1;

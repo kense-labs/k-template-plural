@@ -3,7 +3,7 @@ namespace template_plural_core;
 import std;
 
 // Category codes: 1=one, 2=few, 3=many, 4=other
-fn ru_category(n: i64) -> i64 {
+inline fn ru_category(n: i64) -> i64 {
     let m10 = n % 10;
     let m100 = n % 100;
     if m10 == 1 && m100 != 11 {
