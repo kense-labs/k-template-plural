@@ -30,4 +30,18 @@ fn main() {
             idx += 1;
         }
     }
+
+    // Exercise is_supported_locale, category_name, select_plural_code, choose_form
+    let sup_ru = template_plural::is_supported_locale("ru");
+    let sup_xx = template_plural::is_supported_locale("xx");
+    law(idx, true, sup_ru && !sup_xx, true);
+    idx += 1;
+
+    let code_ru = template_plural::select_plural_code("ru", 2);
+    law(idx, true, code_ru == 2, template_plural::category_name(code_ru) == "few");
+    idx += 1;
+
+    var form: u8[..127] = "";
+    let rc_f = template_plural::choose_form("ru", 11, "one", "few", "many", "other", form);
+    law(idx, true, rc_f == 0, form[..] == "many");
 }

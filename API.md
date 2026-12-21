@@ -3,8 +3,12 @@
 建议导入名为 `template_plural`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-select_plural(input, options) -> Result
-plural_diagnostic(error) -> Diagnostic
+select_plural(locale, n, out) -> i64
+select_plural_code(locale, n) -> i64
+is_supported_locale(locale) -> bool
+category_name(code) -> const u8[:]
+choose_form(locale, n, one, few, many, other, out) -> i64
+plural_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |
