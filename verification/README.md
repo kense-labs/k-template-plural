@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `e56908ebfd4c5f242125b3c735161cb516185068`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `c5f4e63b5158c6491664a4bd229aa53ff1b69c6f`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为CLDR 复数规则分类选择器，支持 en/fr/zh/ru 语言复数规则 (zero/one/few/many/other)，拒绝负数计数与不支持语言码。
-- [独立判据及枚举](model.k) 生成 30 个观察值，期望为真的有 20 个，为假的有 10 个。
+- [独立判据及枚举](model.k) 生成 33 个观察值，期望为真的有 23 个，为假的有 10 个。
 - 输入边界为覆盖 en/fr/zh/ru 及未知语言、负数与 0..25 边界整数共 32 组样本。
-- 契约文件 SHA-256 为 `4fff97e4d121c2798bbc8e797bcaefb76e8b643951d2d2e9aadd3aee2df0c848`。
+- 契约文件 SHA-256 为 `c2f4aa00e8c7fb6bb91c17d011c947ea69832a871a41b50d28b2d83966adf408`。
 
 ## 结果
 
 ```text
-states: 59 generated, 30 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=29 Evaluate=29
+states: 65 generated, 33 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=32 Evaluate=32
 VERDICT: PASS
-states: 61 generated, 31 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=30 Evaluate=30
+states: 67 generated, 34 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=33 Evaluate=33
 VERDICT: PASS
 ```
 
